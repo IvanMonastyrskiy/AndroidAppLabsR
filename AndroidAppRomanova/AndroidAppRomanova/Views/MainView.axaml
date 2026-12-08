@@ -14,5 +14,14 @@
         <TabItem Header="Матрица">
             <views:MatrixPage/>
         </TabItem>
+        <TabItem Header="Уведомления">
+            <views:NotificationsPage/>
+        </TabItem>
+        <TabItem Header="Небо">
+            <views:SkyPage/>
+        </TabItem>
+        <TabItem Header="Карты">
+            <views:MapsPage/>
+        </TabItem>
     </TabControl>
 </UserControl>
