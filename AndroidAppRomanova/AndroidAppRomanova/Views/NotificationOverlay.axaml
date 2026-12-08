@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AndroidAppRomanova.ViewModels"
+             x:Class="AndroidAppRomanova.Views.NotificationOverlay"
+             x:DataType="vm:NotifyViewModelBase">
+    <Grid IsVisible="{Binding IsNotificationVisible}" Background="#99000000">
+        <Border Background="White" CornerRadius="14" Padding="22" Margin="24"
+                MaxWidth="340" VerticalAlignment="Center"
+                HorizontalAlignment="Center">
+            <StackPanel Spacing="12">
+                <TextBlock Text="{Binding NotificationTitle}" FontSize="19"
+                           FontWeight="Bold" Foreground="#202020"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding NotificationMessage}" Foreground="#333333"
+                           TextWrapping="Wrap" TextAlignment="Center"/>
+                <Button Content="Закрыть" Command="{Binding CloseNotificationCommand}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
