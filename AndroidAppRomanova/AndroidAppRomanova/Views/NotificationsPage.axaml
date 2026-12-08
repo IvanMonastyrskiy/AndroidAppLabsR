@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AndroidAppRomanova.ViewModels"
+             xmlns:views="using:AndroidAppRomanova.Views"
+             x:Class="AndroidAppRomanova.Views.NotificationsPage"
+             x:DataType="vm:NotificationsViewModel">
+    <Grid>
+        <ScrollViewer>
+            <StackPanel Margin="16" Spacing="10">
+                <TextBlock Text="Системные уведомления" FontSize="21"
+                           FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <TextBlock Text="Заголовок"/>
+                <TextBox Text="{Binding Title}"/>
+                <TextBlock Text="Сообщение"/>
+                <TextBox Text="{Binding Message}" AcceptsReturn="True"
+                         TextWrapping="Wrap" MinHeight="76"/>
+                <Button Content="Обычное уведомление" Command="{Binding ShowBasicCommand}"/>
+                <Button Content="Уведомление с кнопками" Command="{Binding ShowActionsCommand}"/>
+                <Button Content="Уведомление с длинным текстом" Command="{Binding ShowExpandedTextCommand}"/>
+                <Button Content="Уведомление с большой картинкой" Command="{Binding ShowPictureCommand}"/>
+                <Button Content="Уведомление Inbox" Command="{Binding ShowInboxCommand}"/>
+                <Button Content="Очистить уведомления" Command="{Binding ClearAllCommand}"/>
+            </StackPanel>
+        </ScrollViewer>
+        <views:NotificationOverlay/>
+    </Grid>
+</UserControl>
