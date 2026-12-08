@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AndroidAppRomanova.ViewModels"
+             x:Class="AndroidAppRomanova.Views.MapsPage"
+             x:DataType="vm:MapsViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="16" Spacing="11">
+            <TextBlock Text="Поиск в Google Картах" FontSize="21"
+                       FontWeight="SemiBold" HorizontalAlignment="Center"/>
+            <TextBlock Text="Способ задания места" FontWeight="SemiBold"/>
+            <CheckBox Content="Использовать координаты" IsChecked="{Binding CoordinatesMode}"/>
+            <StackPanel IsVisible="{Binding !CoordinatesMode}" Spacing="7">
+                <TextBlock Text="Адрес"/>
+                <TextBox Text="{Binding Address}" Watermark="Введите адрес или название места"/>
+            </StackPanel>
+            <StackPanel IsVisible="{Binding CoordinatesMode}" Spacing="7">
+                <TextBlock Text="Широта"/>
+                <TextBox Text="{Binding Latitude}" Watermark="Например, 55.7539"/>
+                <TextBlock Text="Долгота"/>
+                <TextBox Text="{Binding Longitude}" Watermark="Например, 37.6208"/>
+            </StackPanel>
+            <Button Content="Найти место на карте" Command="{Binding SearchCommand}"/>
+            <Button Content="Открыть просмотр улиц" Command="{Binding StreetViewCommand}"/>
+            <Border Padding="12" CornerRadius="8" Background="#18808080">
+                <TextBlock Text="{Binding Status}" TextWrapping="Wrap"/>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
